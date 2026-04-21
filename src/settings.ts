@@ -1,36 +1,52 @@
-import {App, PluginSettingTab, Setting} from "obsidian";
-import MyPlugin from "./main";
+import { App, PluginSettingTab, Setting } from 'obsidian';
+import HidePlugin from './main';
 
-export interface MyPluginSettings {
-	mySetting: string;
+export interface HidePluginSettings {
+	propToWatch: string;
+	hideOnQuickSwitch: string;
 }
 
-export const DEFAULT_SETTINGS: MyPluginSettings = {
-	mySetting: 'default'
-}
+export const DEFAULT_SETTINGS: HidePluginSettings = {
+	propToWatch: 'hide',
+	hideOnQuickSwitch: 'false',
+};
 
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
+export class HidePluginSettingTab extends PluginSettingTab {
+	plugin: HidePlugin;
 
-	constructor(app: App, plugin: MyPlugin) {
+	constructor(app: App, plugin: HidePlugin) {
 		super(app, plugin);
 		this.plugin = plugin;
 	}
 
 	display(): void {
-		const {containerEl} = this;
+		const { containerEl } = this;
 
 		containerEl.empty();
 
 		new Setting(containerEl)
-			.setName('Settings #1')
-			.setDesc('It\'s a secret')
-			.addText(text => text
-				.setPlaceholder('Enter your secret')
-				.setValue(this.plugin.settings.mySetting)
-				.onChange(async (value) => {
-					this.plugin.settings.mySetting = value;
-					await this.plugin.saveSettings();
-				}));
+			.setName('Hide on Quick Switch too')
+			// .setDesc("It's a secret")
+			.addText(text =>
+				text
+					.setValue(this.plugin.settings.hideOnQuickSwitch)
+					.onChange(async value => {
+						this.plugin.settings.hideOnQuickSwitch = value;
+						await this.plugin.saveSettings();
+					}),
+			);
+		
+		new Setting(containerEl)
+			.setName('Property to watch')
+			// .setDesc("It's a secret")
+			.addText(text =>
+				text
+					.setPlaceholder('hide')
+					.setValue(this.plugin.settings.propToWatch)
+					.onChange(async value => {
+						this.plugin.settings.propToWatch = value;
+						await this.plugin.saveSettings();
+					}),
+			);
 	}
 }

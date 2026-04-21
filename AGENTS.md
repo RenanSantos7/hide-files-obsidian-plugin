@@ -18,24 +18,24 @@
 ### Install
 
 ```bash
-npm install
+yarn install
 ```
 
 ### Dev (watch)
 
 ```bash
-npm run dev
+yarn dev
 ```
 
 ### Production build
 
 ```bash
-npm run build
+yarn build
 ```
 
 ## Linting
 
-- To use eslint install eslint from terminal: `npm install -g eslint`
+- To use eslint install eslint from terminal: `yarn add -D eslint`
 - To use eslint to analyze this project use this command: `eslint main.ts`
 - eslint will then create a report with suggestions for code improvement by file and line number.
 - If your source code is in a folder, such as `src`, you can use eslint with this command to analyze all files in that folder: `eslint ./src/`
@@ -45,21 +45,22 @@ npm run build
 - **Organize code into multiple files**: Split functionality across separate modules rather than putting everything in `main.ts`.
 - Source lives in `src/`. Keep `main.ts` small and focused on plugin lifecycle (loading, unloading, registering commands).
 - **Example file structure**:
-  ```
-  src/
-    main.ts           # Plugin entry point, lifecycle management
-    settings.ts       # Settings interface and defaults
-    commands/         # Command implementations
-      command1.ts
-      command2.ts
-    ui/              # UI components, modals, views
-      modal.ts
-      view.ts
-    utils/           # Utility functions, helpers
-      helpers.ts
-      constants.ts
-    types.ts         # TypeScript interfaces and types
-  ```
+
+```
+src/
+  main.ts           # Plugin entry point, lifecycle management
+  settings.ts       # Settings interface and defaults
+  commands/         # Command implementations
+    command1.ts
+    command2.ts
+  ui/              # UI components, modals, views
+    modal.ts
+    view.ts
+  utils/           # Utility functions, helpers
+    helpers.ts
+    constants.ts
+  types.ts         # TypeScript interfaces and types
+```
 - **Do not commit build artifacts**: Never commit `node_modules/`, `main.js`, or other generated files to version control.
 - Keep the plugin small. Avoid large dependencies. Prefer browser-compatible packages.
 - Generated output should be placed at the plugin root or `dist/` depending on your build setup. Release artifacts must end up at the top level of the plugin folder in the vault (`main.js`, `manifest.json`, `styles.css`).
