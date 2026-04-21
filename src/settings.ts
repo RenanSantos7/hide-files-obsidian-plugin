@@ -2,14 +2,14 @@ import { App, PluginSettingTab, Setting } from 'obsidian';
 import HidePlugin from './main';
 
 export interface HidePluginSettings {
+	hidingEnabled: boolean;
 	propToWatch: string;
-	hideOnQuickSwitch: string;
 }
 
 export const DEFAULT_SETTINGS: HidePluginSettings = {
-	propToWatch: 'hide',
-	hideOnQuickSwitch: 'false',
-};
+	hidingEnabled: true,
+	propToWatch: 'hide'
+}
 
 export class HidePluginSettingTab extends PluginSettingTab {
 	plugin: HidePlugin;
@@ -25,28 +25,26 @@ export class HidePluginSettingTab extends PluginSettingTab {
 		containerEl.empty();
 
 		new Setting(containerEl)
-			.setName('Hide on Quick Switch too')
-			// .setDesc("It's a secret")
-			.addText(text =>
-				text
-					.setValue(this.plugin.settings.hideOnQuickSwitch)
-					.onChange(async value => {
-						this.plugin.settings.hideOnQuickSwitch = value;
-						await this.plugin.saveSettings();
-					}),
-			);
-		
+			.setName('Hiding enabled')
+			.setDesc('Whether to hide files with the specified property.')
+			.addToggle(toggle => toggle
+				.setValue(this.plugin.settings.hidingEnabled)
+				.onChange(async (value) => {
+					this.plugin.settings.hidingEnabled = value;
+					await this.plugin.saveSettings();
+					this.plugin.refreshHiding();
+				}));
+
 		new Setting(containerEl)
 			.setName('Property to watch')
-			// .setDesc("It's a secret")
-			.addText(text =>
-				text
-					.setPlaceholder('hide')
-					.setValue(this.plugin.settings.propToWatch)
-					.onChange(async value => {
-						this.plugin.settings.propToWatch = value;
-						await this.plugin.saveSettings();
-					}),
-			);
+			.setDesc('The frontmatter property that determines if a note is hidden (must be true).')
+			.addText(text => text
+				.setPlaceholder('hide')
+				.setValue(this.plugin.settings.propToWatch)
+				.onChange(async (value) => {
+					this.plugin.settings.propToWatch = value || 'hide';
+					await this.plugin.saveSettings();
+					this.plugin.refreshHiding();
+				}));
 	}
 }
